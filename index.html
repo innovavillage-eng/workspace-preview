@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Preview</title><style>body{font:18px/1.6 sans-serif;margin:15vh auto;max-width:30em;padding:0 16px}</style></head><body><p id="m">Loading</p><script>
+(async()=>{const m=document.getElementById('m');try{let k=location.hash.slice(1);const s=sessionStorage;if(/^k[\w-]{43}$/.test(k))s.setItem('k',k);else k=s.getItem('k')||'';if(!k)throw 0;
+const raw=Uint8Array.from(atob(k.slice(1).replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt());const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const d=new Uint8Array(await(await fetch('data.bin',{cache:'no-cache'})).arrayBuffer());const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12));
+const t=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();history.replaceState(null,'',location.pathname);document.open();document.write(t);document.close()}catch{m.textContent='This link is not complete. Please ask for the full link.'}})()
+</script></body></html>
